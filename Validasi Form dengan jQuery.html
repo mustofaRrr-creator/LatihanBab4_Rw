@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latihan 2: Validasi Form</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+
+<body>
+
+    <form id="myForm">
+        <label for="name">Nama:</label>
+        <input type="text" id="name" name="name">
+        <button type="submit">Submit</button>
+    </form>
+
+    <p id="error" style="color:red; display:none;">Nama tidak boleh kosong!</p>
+    <script>
+        $(document).ready(function () {
+            $('#myForm').submit(function (event) {
+                event.preventDefault();
+                var name = $('#name').val();
+                if (name === '') {
+                    $('#error').show();
+                } else {
+                    $('#error').hide();
+                    alert('Form berhasil disubmit!');
+                }
+            });
+        });
+    </script>
+
+</body>
+
+</html>
